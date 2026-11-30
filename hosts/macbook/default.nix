@@ -187,10 +187,10 @@
     (final: prev: {
       neovide = prev.stdenvNoCC.mkDerivation {
         pname = "neovide";
-        version = "nightly-2026-07-20";
+        version = "nightly-2026-11-30";
         src = final.fetchurl {
           url = "https://github.com/neovide/neovide/releases/download/nightly/neovide-macos-aarch64.tar.gz";
-          hash = "sha256-XRyAHY3ryc5j7QDU7CZuLR5MW3tCCvXNzzn87F+5FTc=";
+          hash = "sha256-sCe+WbtilGxs4JRSH8uS0xoI2fj4XXLOsvkuQ2Nf988=";
         };
         sourceRoot = ".";
         installPhase = ''

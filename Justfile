@@ -133,7 +133,46 @@ switch-macbook:
 
 # Update all flake inputs
 update:
+    #!/usr/bin/env bash
+    set -euo pipefail
+
     nix flake update
+
+    url="https://github.com/neovide/neovide/releases/download/nightly/neovide-macos-aarch64.tar.gz"
+    hash="$(nix store prefetch-file --json "$url" | python3 -c 'import json, sys; print(json.load(sys.stdin)["hash"])')"
+
+    python3 - "$hash" <<'PY'
+    from datetime import datetime, timezone
+    from pathlib import Path
+    import re
+    import sys
+
+    path = Path("hosts/macbook/default.nix")
+    text = path.read_text()
+    pattern = re.compile(
+        r'(url = "https://github\.com/neovide/neovide/releases/download/nightly/'
+        r'neovide-macos-aarch64\.tar\.gz";\n\s*hash = ")([^"]+)(";)'
+    )
+    match = pattern.search(text)
+    if match is None:
+        raise SystemExit(f"could not find Neovide nightly source in {path}")
+
+    new_hash = sys.argv[1]
+    if match.group(2) == new_hash:
+        print("Neovide nightly hash is already current.")
+    else:
+        text = pattern.sub(lambda m: f"{m.group(1)}{new_hash}{m.group(3)}", text, count=1)
+        version_pattern = re.compile(r'(?m)^(\s*version = "nightly-)\d{4}-\d{2}-\d{2}(";)')
+        text, count = version_pattern.subn(
+            lambda m: f"{m.group(1)}{datetime.now(timezone.utc):%Y-%m-%d}{m.group(2)}",
+            text,
+            count=1,
+        )
+        if count != 1:
+            raise SystemExit(f"could not find Neovide nightly version in {path}")
+        path.write_text(text)
+        print(f"Updated Neovide nightly hash to {new_hash}.")
+    PY
 
 # Update a single flake input
 update-input input:

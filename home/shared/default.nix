@@ -94,7 +94,7 @@
 
       # TUI
       gpg-tui # GPG TUI
-      inputs.superfile.packages.${system}.default
+      inputs.superfile.packages.${pkgs.stdenv.hostPlatform.system}.default
       jiratui # Jira TUI
       lazydocker
       ngrok
