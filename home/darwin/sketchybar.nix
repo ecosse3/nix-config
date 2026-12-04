@@ -1,6 +1,13 @@
-{ pkgs, lib, ... }:
+{
+  config,
+  pkgs,
+  lib,
+  ...
+}:
 
 let
+  cfg = config.custom.sketchybar;
+
   # SbarLua (below) is compiled against Lua 5.5, but the system `lua` is 5.2.4.
   # sketchybarrc has a `#!/usr/bin/env lua` shebang, so it would run under 5.2.4
   # and segfault the moment it `require`s the 5.5-built module — sketchybar loads
@@ -45,13 +52,47 @@ let
   };
 in
 {
-  home.file = {
-    ".config/sketchybar" = {
-      source = sketchybar-config;
-      recursive = true;
-    };
-    ".local/share/sketchybar_lua/sketchybar.so" = {
-      source = "${sbarLua}/lib/sketchybar.so";
-    };
+  options.custom.sketchybar.enable = lib.mkOption {
+    type = lib.types.bool;
+    default = true;
+    description = ''
+      Whether to run SketchyBar. When false, its config is not linked and the
+      Homebrew service (homebrew.mxcl.sketchybar) is stopped on activation.
+      The brew formula itself stays installed (hosts/macbook/default.nix).
+    '';
   };
+
+  config = lib.mkMerge [
+    (lib.mkIf cfg.enable {
+      home.file = {
+        ".config/sketchybar" = {
+          source = sketchybar-config;
+          recursive = true;
+        };
+        ".local/share/sketchybar_lua/sketchybar.so" = {
+          source = "${sbarLua}/lib/sketchybar.so";
+        };
+      };
+    })
+    {
+      # SketchyBar runs as a brew service; start/stop it to match the flag.
+      # Only calls brew when the running state differs from the desired one.
+      home.activation.sketchybarService = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+        brew=/opt/homebrew/bin/brew
+        if [ -x "$brew" ] && "$brew" list --formula sketchybar >/dev/null 2>&1; then
+          if /bin/launchctl list homebrew.mxcl.sketchybar >/dev/null 2>&1; then
+            running=1
+          else
+            running=0
+          fi
+          ${
+            if cfg.enable then
+              ''[ "$running" = 0 ] && run "$brew" services start sketchybar''
+            else
+              ''[ "$running" = 1 ] && run "$brew" services stop sketchybar''
+          } || true
+        fi
+      '';
+    }
+  ];
 }
