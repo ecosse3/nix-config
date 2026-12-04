@@ -22,15 +22,15 @@
   nixpkgs.overlays = [
     (_final: prev: {
       # To bump: check the latest tag at
-      # https://github.com/BarutSRB/OmniWM/releases, then recompute the hash:
+      # https://github.com/OmniNull/OmniWM/releases, then recompute the hash:
       #   curl -sL -o /tmp/omniwm.zip \
-      #     "https://github.com/BarutSRB/OmniWM/releases/download/v<VERSION>/OmniWM-v<VERSION>.zip"
+      #     "https://github.com/OmniNull/OmniWM/releases/download/v<VERSION>/OmniWM-v<VERSION>.zip"
       #   nix hash file --sri --type sha256 /tmp/omniwm.zip
       omniwm = prev.omniwm.overrideAttrs (_: {
-        version = "0.7.2";
+        version = "0.9.0";
         src = prev.fetchurl {
-          url = "https://github.com/BarutSRB/OmniWM/releases/download/v0.7.2/OmniWM-v0.7.2.zip";
-          hash = "sha256-wVPdL16U4JC4WG2E1AR5qv2AA44JOSNfMMS4Zyk3+8E=";
+          url = "https://github.com/OmniNull/OmniWM/releases/download/v0.9.0/OmniWM-v0.9.0.zip";
+          hash = "sha256-yASw8mAXBvRs58Ue3xcy1Kjh4R0INDnNnsOZqyqCkVc=";
         };
       });
     })
