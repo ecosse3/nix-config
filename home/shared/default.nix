@@ -35,6 +35,7 @@
     [
       # AI
       ollama
+      inputs.codex-nix.packages.${pkgs.system}.default
 
       # System utils
       age
