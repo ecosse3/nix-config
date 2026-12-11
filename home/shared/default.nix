@@ -130,6 +130,13 @@
   # ╭──────────────────────────────────────────────────────────╮
   # │ Programs                                                 │
   # ╰──────────────────────────────────────────────────────────╯
+  # Shell history search on Ctrl+R; Up arrow keeps the native zsh history
+  programs.atuin = {
+    enable = true;
+    enableZshIntegration = true;
+    flags = [ "--disable-up-arrow" ];
+  };
+
   programs.bat = {
     enable = true;
   };
@@ -182,6 +189,7 @@
   programs.fzf = {
     enable = true;
     enableZshIntegration = true;
+    historyWidget.zsh.command = ""; # Ctrl+R belongs to Atuin
   };
 
   programs.gh = {

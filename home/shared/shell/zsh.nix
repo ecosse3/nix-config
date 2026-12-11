@@ -16,7 +16,10 @@ in
   ];
 
   # Binaries installed via `cargo install` (rustup itself comes from nix)
-  home.sessionPath = [ "${config.home.homeDirectory}/.cargo/bin" ];
+  home.sessionPath = [
+    "${config.home.homeDirectory}/.cargo/bin"
+    "${config.home.homeDirectory}/.omlx/bin"
+  ];
 
   programs.zsh = {
     enable = true;
@@ -94,10 +97,11 @@ in
           # GPG TTY
           export GPG_TTY=$(tty)
 
-          # Figxit
-          if [ -x "/Applications/Figxit.app/Contents/MacOS/figxit-engine" ]; then
-            eval "$('/Applications/Figxit.app/Contents/MacOS/figxit-engine' init zsh)"
-          fi
+          # Figxit (macOS only)
+          ${if pkgs.stdenv.hostPlatform.isDarwin then ''
+            export FIGXIT_APP="/Applications/Figxit.app"
+            source "$FIGXIT_APP/Contents/Resources/shell/zsh/figxit.zsh"
+          '' else ""}
 
           # Open file(s) in running Neovide instance, or launch a new one
           function v() {
@@ -168,11 +172,12 @@ in
           src = pkgs.zsh-you-should-use;
           file = "share/zsh/plugins/you-should-use/you-should-use.plugin.zsh";
         }
-        {
-          name = "zsh-fzf-history-search";
-          src = pkgs.zsh-fzf-history-search;
-          file = "share/zsh-fzf-history-search/zsh-fzf-history-search.plugin.zsh";
-        }
+        # Disabled for now: Atuin handles Ctrl+R
+        # {
+        #   name = "zsh-fzf-history-search";
+        #   src = pkgs.zsh-fzf-history-search;
+        #   file = "share/zsh-fzf-history-search/zsh-fzf-history-search.plugin.zsh";
+        # }
         {
           name = "fzf-tab";
           src = pkgs.zsh-fzf-tab;
