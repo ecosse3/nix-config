@@ -47,7 +47,6 @@ bootstrap:
     @echo "  - Log into Raycast (cloud syncs config)"
     @echo "  - Grant Karabiner-Elements input monitoring"
     @echo "  - Authorize SketchyBar (accessibility permissions)"
-    @echo "  - Grant Aerospace accessibility permissions"
     @echo "  - Some system.defaults changes require logout/restart"
 
 # Detailed restore steps (run after darwin-rebuild)

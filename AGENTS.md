@@ -299,7 +299,6 @@ Two options:
 - **Raycast** — logs into cloud sync automatically
 - **Karabiner-Elements** — grant Input Monitoring in Privacy & Security
 - **SketchyBar** — grant Accessibility permissions
-- **Aerospace** — grant Accessibility permissions
 - Some `system.defaults` changes need logout/restart to apply
 
 ---
