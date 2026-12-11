@@ -125,7 +125,6 @@
       "vlc"
 
       # System customization
-      "nikitabobko/tap/aerospace"
       "betterdisplay"
       "blackhole-64ch"
       "hammerspoon"
@@ -187,10 +186,10 @@
     (final: prev: {
       neovide = prev.stdenvNoCC.mkDerivation {
         pname = "neovide";
-        version = "nightly-2026-12-04";
+        version = "nightly-2026-12-11";
         src = final.fetchurl {
           url = "https://github.com/neovide/neovide/releases/download/nightly/neovide-macos-aarch64.tar.gz";
-          hash = "sha256-zwH1MBiWIuHEynlCisteuYSTOPAsgkzlVuWcZahBbkY=";
+          hash = "sha256-l1isteGn3a99XWLHjZXTvku1RYN1EndYD5gLDqiomf0=";
         };
         sourceRoot = ".";
         installPhase = ''
